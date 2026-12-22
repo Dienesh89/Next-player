@@ -14,8 +14,9 @@ jobs:
       - run: unzip -q nextplayer-miui.zip -d src
       - run: bash gradlew assembleRelease-with-debug-signing
         working-directory: src
+      - run: find src -name "*.apk"
       - uses: actions/upload-artifact@v7
         with:
           name: nextplayer-miui-apk
-          path: src/app/build/outputs/apk/release-with-debug-signing/*arm64-v8a*.apk
-          
+          path: src/**/*.apk
+          if-no-files-found: error
